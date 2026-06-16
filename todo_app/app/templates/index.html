@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-6">
+        <div class="card shadow-sm">
+            <div class="card-body">
+                <h3 class="card-title text-center mb-4">What needs to be done?</h3>
+
+                <form action="{{ url_for('routes.add_todo') }}" method="POST" class="d-flex mb-4">
+                    <input type="text" name="title" class="form-control me-2" placeholder="Enter a task..." required>
+                    <button type="submit" class="btn btn-primary">Add</button>
+                </form>
+
+                <ul class="list-group">
+                    {% for todo in todos %}
+                    <li class="list-group-item d-flex justify-content-between align-items-center">
+                        <div>
+                            <a href="{{ url_for('routes.complete_todo', id=todo.id) }}"
+                               class="text-decoration-none {% if todo.completed %}text-muted{% else %}text-dark{% endif %}"
+                               style="{% if todo.completed %}text-decoration: line-through;{% endif %}">
+                                {{ todo.title }}
+                            </a>
+                        </div>
+                        <div>
+                            <a href="{{ url_for('routes.complete_todo', id=todo.id) }}"
+                               class="btn btn-sm {{ 'btn-secondary' if todo.completed else 'btn-outline-success' }} me-2">
+                                {{ 'Undo' if todo.completed else 'Done' }}
+                            </a>
+                            <a href="{{ url_for('routes.delete_todo', id=todo.id) }}" class="btn btn-sm btn-outline-danger">
+                                Delete
+                            </a>
+                        </div>
+                    </li>
+                    {% endfor %}
+                </ul>
+                {% if not todos %}
+                <p class="text-center text-muted mt-3">No tasks yet. Add one above!</p>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
